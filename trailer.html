@@ -1,0 +1,297 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>AMIDON: TRIVEX RISE — Official Trailer</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Fredoka+One&family=Nunito:wght@900&display=swap');
+*{margin:0;padding:0;box-sizing:border-box;}
+body{background:#000;color:#fff;font-family:'Nunito',sans-serif;overflow-x:hidden;}
+
+/* CINEMATIC BARS */
+.bar-top,.bar-bottom{position:fixed;left:0;right:0;height:80px;background:#000;z-index:50;transition:height 1s ease;}
+.bar-top{top:0;}
+.bar-bottom{bottom:0;}
+.bars-hidden .bar-top,.bars-hidden .bar-bottom{height:0;}
+
+/* TRAILER SCREEN */
+#trailer{position:fixed;inset:0;display:flex;align-items:center;justify-content:center;background:#000;z-index:10;cursor:pointer;}
+#trailer.hidden{display:none;}
+
+.play-btn{text-align:center;}
+.play-btn .logo{font-family:'Fredoka One',cursive;font-size:clamp(48px,10vw,100px);letter-spacing:8px;background:linear-gradient(90deg,#a855f7,#f1c40f,#38bdf8);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;margin-bottom:8px;}
+.play-btn .sub{font-family:'Fredoka One',cursive;font-size:clamp(16px,3vw,28px);color:#666;letter-spacing:4px;margin-bottom:48px;}
+.play-circle{width:100px;height:100px;border-radius:50%;border:4px solid #fff;display:flex;align-items:center;justify-content:center;margin:0 auto;font-size:40px;transition:all .3s;animation:pulse-play 2s ease-in-out infinite;}
+.play-circle:hover{background:#fff;color:#000;transform:scale(1.1);}
+@keyframes pulse-play{0%,100%{box-shadow:0 0 0 0 rgba(255,255,255,0.4);}50%{box-shadow:0 0 0 20px rgba(255,255,255,0);}}
+.play-hint{margin-top:20px;color:#333;font-size:14px;letter-spacing:2px;font-weight:900;}
+
+/* SCENES */
+#scenes{position:fixed;inset:0;z-index:20;background:#000;}
+#scenes.hidden{display:none;}
+
+.scene{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;opacity:0;transition:opacity .8s ease;flex-direction:column;text-align:center;padding:100px 40px;}
+.scene.active{opacity:1;}
+
+/* Scene backgrounds */
+.s1{background:radial-gradient(ellipse at center,#0a0010,#000);}
+.s2{background:radial-gradient(ellipse at center,#1a0a00,#000);}
+.s3{background:radial-gradient(ellipse at center,#000a1a,#000);}
+.s4{background:radial-gradient(ellipse at 50% 60%,#1a0a2e,#000);}
+.s5{background:radial-gradient(ellipse at center,#0a1a0a,#000);}
+.s6{background:#000;}
+.s7{background:radial-gradient(ellipse at center,#1e0a3c,#000);}
+
+.scene-text{font-family:'Fredoka One',cursive;font-size:clamp(20px,5vw,56px);letter-spacing:3px;line-height:1.3;text-shadow:0 0 40px currentColor;}
+.scene-small{font-size:clamp(14px,2.5vw,24px);color:#888;letter-spacing:4px;margin-top:16px;font-family:'Fredoka One',cursive;}
+.scene-img{width:min(340px,70vw);height:min(340px,70vw);object-fit:cover;border-radius:50%;margin-bottom:32px;}
+.scene-title{font-family:'Fredoka One',cursive;font-size:clamp(36px,9vw,110px);letter-spacing:6px;line-height:1;}
+
+/* Glows */
+.glow-purple{color:#a855f7;text-shadow:0 0 40px #a855f7,0 0 80px #7c3aed;}
+.glow-gold{color:#f1c40f;text-shadow:0 0 40px #f1c40f,0 0 80px #d97706;}
+.glow-red{color:#ef4444;text-shadow:0 0 40px #ef4444,0 0 80px #dc2626;}
+.glow-white{color:#fff;text-shadow:0 0 40px #fff,0 0 80px #e0e0e0;}
+.glow-blue{color:#38bdf8;text-shadow:0 0 40px #38bdf8,0 0 80px #0ea5e9;}
+
+/* Flash overlay */
+#flash{position:fixed;inset:0;background:#fff;z-index:40;opacity:0;pointer-events:none;transition:opacity .1s;}
+
+/* Progress bar */
+#progress{position:fixed;bottom:80px;left:0;height:3px;background:linear-gradient(90deg,#a855f7,#f1c40f);z-index:60;width:0%;transition:width .1s linear;}
+
+/* Skip */
+#skip{position:fixed;bottom:90px;right:24px;z-index:60;background:rgba(255,255,255,0.1);border:1px solid rgba(255,255,255,0.2);border-radius:50px;padding:8px 20px;font-size:13px;font-weight:900;letter-spacing:2px;cursor:pointer;color:#fff;transition:all .2s;}
+#skip:hover{background:rgba(255,255,255,0.2);}
+
+/* END SCREEN */
+#endscreen{position:fixed;inset:0;z-index:30;background:#000;display:flex;align-items:center;justify-content:center;text-align:center;flex-direction:column;padding:40px;}
+#endscreen.hidden{display:none;}
+.end-logo{font-family:'Fredoka One',cursive;font-size:clamp(60px,14vw,140px);letter-spacing:8px;background:linear-gradient(90deg,#a855f7,#f1c40f,#38bdf8);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;animation:end-glow 2s ease-in-out infinite alternate;}
+@keyframes end-glow{0%{filter:brightness(1);}100%{filter:brightness(1.3);}}
+.end-sub{font-family:'Fredoka One',cursive;font-size:clamp(14px,3vw,30px);color:#a855f7;letter-spacing:4px;margin-bottom:8px;}
+.end-sub2{font-family:'Fredoka One',cursive;font-size:clamp(12px,2vw,22px);color:#444;letter-spacing:3px;margin-bottom:48px;}
+.end-btns{display:flex;gap:16px;flex-wrap:wrap;justify-content:center;}
+.btn-gold{background:linear-gradient(135deg,#d97706,#f1c40f);border:none;border-radius:50px;padding:14px 36px;font-family:'Fredoka One',cursive;font-size:20px;color:#000;cursor:pointer;text-decoration:none;display:inline-block;transition:transform .2s;}
+.btn-gold:hover{transform:scale(1.05);}
+.btn-ghost{background:transparent;border:2px solid #333;border-radius:50px;padding:14px 36px;font-family:'Fredoka One',cursive;font-size:20px;color:#666;cursor:pointer;text-decoration:none;display:inline-block;transition:all .2s;}
+.btn-ghost:hover{border-color:#fff;color:#fff;}
+</style>
+</head>
+<body>
+
+<div class="bar-top"></div>
+<div class="bar-bottom"></div>
+<div id="progress"></div>
+
+<!-- START SCREEN -->
+<div id="trailer">
+  <div class="play-btn">
+    <div class="logo">AMIDON</div>
+    <div class="sub">TRIVEX RISE</div>
+    <div class="play-circle">▶</div>
+    <div class="play-hint">CLICK TO WATCH TRAILER</div>
+  </div>
+</div>
+
+<!-- SCENES -->
+<div id="scenes" class="hidden">
+  <button id="skip">SKIP ▶▶</button>
+
+  <div class="scene s1" id="s0">
+    <div class="scene-text glow-white" style="font-size:clamp(14px,2.5vw,22px);color:#333;letter-spacing:6px;">IN THE BEGINNING...</div>
+  </div>
+
+  <div class="scene s2" id="s1">
+    <div class="scene-text glow-red">THERE WAS DARKNESS.</div>
+  </div>
+
+  <div class="scene s3" id="s2">
+    <div class="scene-text" style="color:#444;font-size:clamp(16px,3vw,32px);letter-spacing:4px;">Monsters roamed every corner of the world.</div>
+    <div class="scene-small">Wild. Untamed. Unstoppable.</div>
+  </div>
+
+  <div class="scene s4" id="s3">
+    <img src="ridgegal.jpg" class="scene-img" style="box-shadow:0 0 80px rgba(124,58,237,0.8);">
+    <div class="scene-text glow-purple">RIDGEGAL</div>
+    <div class="scene-small">THE FIRST. THE STRONGEST.</div>
+  </div>
+
+  <div class="scene s5" id="s4">
+    <div class="scene-text glow-white">But one monster was different.</div>
+    <div class="scene-small" style="margin-top:20px;">One monster held all three powers.</div>
+  </div>
+
+  <div class="scene s6" id="s5">
+    <div class="scene-text glow-gold" style="font-size:clamp(12px,2vw,20px);letter-spacing:6px;margin-bottom:24px;">COSMIC. HEAVENLY. ELEMENTAL.</div>
+    <img src="trivex.jpg" class="scene-img" style="width:min(400px,80vw);height:min(400px,80vw);box-shadow:0 0 120px gold;border-radius:24px;">
+  </div>
+
+  <div class="scene s7" id="s6">
+    <div class="scene-text glow-gold">TRIVEX</div>
+    <div class="scene-small" style="color:#f1c40f;">IS RISING.</div>
+  </div>
+
+  <div class="scene s1" id="s7">
+    <div class="scene-text" style="color:#333;font-size:clamp(14px,2.5vw,24px);letter-spacing:4px;">Are you ready to face it?</div>
+  </div>
+
+  <div class="scene s7" id="s8">
+    <div class="scene-title" style="background:linear-gradient(90deg,#a855f7,#f1c40f,#38bdf8);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;margin-bottom:16px;">AMIDON</div>
+    <div class="scene-text glow-gold" style="font-size:clamp(18px,4vw,42px);letter-spacing:6px;">TRIVEX RISE</div>
+    <div class="scene-small" style="margin-top:24px;color:#444;">COMING SOON</div>
+  </div>
+</div>
+
+<!-- END SCREEN -->
+<div id="endscreen" class="hidden">
+  <div class="end-logo">AMIDON</div>
+  <div class="end-sub">TRIVEX RISE</div>
+  <div class="end-sub2">THE FRANCHISE BEGINS</div>
+  <div class="end-btns">
+    <a href="index.html" class="btn-gold">Meet the Monsters 👾</a>
+    <a href="index.html" class="btn-ghost">Back to Home</a>
+  </div>
+</div>
+
+<div id="flash"></div>
+
+<script>
+const SCENE_TIMES = [2000, 2500, 3000, 3500, 2500, 4000, 3000, 2500, 5000];
+let currentScene = -1;
+let totalTime = SCENE_TIMES.reduce((a,b)=>a+b,0);
+let elapsed = 0;
+let timer = null;
+let progressTimer = null;
+
+const scenes = document.querySelectorAll('.scene');
+const flash = document.getElementById('flash');
+const progress = document.getElementById('progress');
+const trailerEl = document.getElementById('trailer');
+const scenesEl = document.getElementById('scenes');
+const endEl = document.getElementById('endscreen');
+const bars = document.querySelector('.bar-top').parentElement;
+
+// Music using Web Audio API
+let audioCtx;
+function playDramaticMusic(){
+  audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+  playDrone(55, 0, 30);   // deep bass drone
+  playDrone(110, 0.5, 30);
+  playDrone(82.4, 1, 30);
+  playRiseChord(4000);
+  playRiseChord(8000);
+  playRiseChord(14000);
+  playBoom(3400);
+  playBoom(7400);
+  playBoom(13000);
+  playBoom(18000);
+  playFinalSwell(20000);
+}
+
+function playDrone(freq, delay, duration){
+  const osc = audioCtx.createOscillator();
+  const gain = audioCtx.createGain();
+  osc.connect(gain); gain.connect(audioCtx.destination);
+  osc.type = 'sine'; osc.frequency.value = freq;
+  const t = audioCtx.currentTime + delay;
+  gain.gain.setValueAtTime(0, t);
+  gain.gain.linearRampToValueAtTime(0.08, t+2);
+  gain.gain.linearRampToValueAtTime(0.05, t+duration-2);
+  gain.gain.linearRampToValueAtTime(0, t+duration);
+  osc.start(t); osc.stop(t+duration);
+}
+
+function playBoom(delayMs){
+  const delay = delayMs/1000;
+  const osc = audioCtx.createOscillator();
+  const gain = audioCtx.createGain();
+  osc.connect(gain); gain.connect(audioCtx.destination);
+  osc.type = 'sawtooth';
+  osc.frequency.setValueAtTime(80, audioCtx.currentTime+delay);
+  osc.frequency.exponentialRampToValueAtTime(20, audioCtx.currentTime+delay+1.5);
+  const t = audioCtx.currentTime+delay;
+  gain.gain.setValueAtTime(0.4, t);
+  gain.gain.exponentialRampToValueAtTime(0.001, t+1.5);
+  osc.start(t); osc.stop(t+2);
+}
+
+function playRiseChord(delayMs){
+  const freqs = [130.8, 164.8, 196, 261.6];
+  freqs.forEach((f,i)=>{
+    const osc = audioCtx.createOscillator();
+    const gain = audioCtx.createGain();
+    osc.connect(gain); gain.connect(audioCtx.destination);
+    osc.type = 'sine'; osc.frequency.value = f;
+    const t = audioCtx.currentTime + delayMs/1000 + i*0.1;
+    gain.gain.setValueAtTime(0,t);
+    gain.gain.linearRampToValueAtTime(0.06, t+0.5);
+    gain.gain.linearRampToValueAtTime(0, t+3);
+    osc.start(t); osc.stop(t+4);
+  });
+}
+
+function playFinalSwell(delayMs){
+  const t = audioCtx.currentTime + delayMs/1000;
+  [130.8,164.8,196,246.9,261.6,329.6,392].forEach((f,i)=>{
+    const osc = audioCtx.createOscillator();
+    const gain = audioCtx.createGain();
+    osc.connect(gain); gain.connect(audioCtx.destination);
+    osc.type = i%2===0?'sine':'triangle';
+    osc.frequency.value = f;
+    gain.gain.setValueAtTime(0, t+i*0.15);
+    gain.gain.linearRampToValueAtTime(0.07, t+i*0.15+1);
+    gain.gain.linearRampToValueAtTime(0, t+6);
+    osc.start(t+i*0.15); osc.stop(t+8);
+  });
+}
+
+function doFlash(){
+  flash.style.opacity = '1';
+  setTimeout(()=>flash.style.opacity='0', 80);
+}
+
+function showScene(idx){
+  scenes.forEach(s=>s.classList.remove('active'));
+  if(idx < scenes.length) scenes[idx].classList.add('active');
+  if(idx === 3 || idx === 5 || idx === 6) doFlash();
+}
+
+function nextScene(){
+  currentScene++;
+  if(currentScene >= scenes.length){
+    endTrailer(); return;
+  }
+  showScene(currentScene);
+  elapsed += (currentScene > 0 ? SCENE_TIMES[currentScene-1] : 0);
+  timer = setTimeout(nextScene, SCENE_TIMES[currentScene]);
+}
+
+function endTrailer(){
+  scenesEl.classList.add('hidden');
+  endEl.classList.remove('hidden');
+  clearInterval(progressTimer);
+  progress.style.width = '100%';
+}
+
+function startTrailer(){
+  trailerEl.classList.add('hidden');
+  scenesEl.classList.remove('hidden');
+  document.body.classList.add('bars-hidden');
+  playDramaticMusic();
+
+  let startTime = Date.now();
+  progressTimer = setInterval(()=>{
+    const pct = Math.min((Date.now()-startTime)/totalTime*100, 100);
+    progress.style.width = pct+'%';
+  }, 100);
+
+  nextScene();
+}
+
+document.getElementById('trailer').addEventListener('click', startTrailer);
+document.getElementById('skip').addEventListener('click', endTrailer);
+</script>
+</body>
+</html>
