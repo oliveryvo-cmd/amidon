@@ -1,0 +1,283 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>AMIDON — The Monster Franchise</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Fredoka+One&family=Nunito:wght@400;700;900&display=swap');
+*{margin:0;padding:0;box-sizing:border-box;}
+body{background:#0b0c10;color:#fff;font-family:'Nunito',sans-serif;overflow-x:hidden;}
+
+/* NAV */
+nav{display:flex;align-items:center;justify-content:space-between;padding:18px 40px;background:rgba(0,0,0,0.9);border-bottom:3px solid #7c3aed;position:sticky;top:0;z-index:100;backdrop-filter:blur(10px);}
+.logo{font-family:'Fredoka One',cursive;font-size:40px;letter-spacing:6px;background:linear-gradient(90deg,#a855f7,#ec4899,#f97316);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;}
+.nav-links a{color:#aaa;text-decoration:none;font-weight:900;font-size:15px;letter-spacing:1px;margin-left:28px;transition:color .2s;}
+.nav-links a:hover{color:#fff;}
+
+/* HERO */
+.hero{min-height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:80px 20px;background:radial-gradient(ellipse at 50% 60%,#1e0a3c 0%,#0b0c10 65%);position:relative;overflow:hidden;}
+.stars{position:absolute;inset:0;pointer-events:none;}
+.star{position:absolute;background:#fff;border-radius:50%;animation:twinkle 3s ease-in-out infinite;}
+@keyframes twinkle{0%,100%{opacity:.2;}50%{opacity:1;}}
+.hero-tag{background:linear-gradient(135deg,#7c3aed,#ec4899);border-radius:50px;padding:8px 24px;font-size:13px;font-weight:900;letter-spacing:3px;margin-bottom:28px;display:inline-block;}
+.hero h1{font-family:'Fredoka One',cursive;font-size:clamp(80px,18vw,180px);line-height:0.85;letter-spacing:8px;margin-bottom:20px;background:linear-gradient(180deg,#fff 0%,#a855f7 60%,#ec4899 100%);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;text-shadow:none;filter:drop-shadow(0 0 40px rgba(168,85,247,0.5));}
+.hero-sub{font-family:'Fredoka One',cursive;font-size:clamp(18px,3.5vw,30px);color:#c4b5fd;margin-bottom:16px;letter-spacing:2px;}
+.hero p{font-size:18px;color:#888;max-width:540px;line-height:1.8;margin-bottom:44px;}
+.btn-purple{background:linear-gradient(135deg,#7c3aed,#a855f7);border:none;border-radius:50px;padding:18px 50px;font-family:'Fredoka One',cursive;font-size:24px;color:#fff;cursor:pointer;box-shadow:0 0 40px rgba(168,85,247,0.5);transition:transform .2s,box-shadow .2s;text-decoration:none;display:inline-block;margin:8px;}
+.btn-purple:hover{transform:translateY(-4px);box-shadow:0 0 70px rgba(168,85,247,0.8);}
+.btn-dark{background:transparent;border:3px solid #7c3aed;border-radius:50px;padding:18px 50px;font-family:'Fredoka One',cursive;font-size:24px;color:#a855f7;cursor:pointer;transition:all .2s;text-decoration:none;display:inline-block;margin:8px;}
+.btn-dark:hover{background:#7c3aed;color:#fff;}
+
+/* RIDGEGAL SPOTLIGHT */
+.spotlight{padding:120px 20px;background:linear-gradient(180deg,#0b0c10,#0f0a1e,#0b0c10);text-align:center;}
+.spotlight-inner{max-width:900px;margin:0 auto;}
+.spotlight h2{font-family:'Fredoka One',cursive;font-size:clamp(28px,5vw,52px);color:#a855f7;letter-spacing:3px;margin-bottom:8px;}
+.spotlight-label{font-size:13px;letter-spacing:4px;color:#666;font-weight:900;margin-bottom:60px;}
+
+.monster-card{background:linear-gradient(160deg,#1a0a2e,#0f1a2e);border:3px solid #7c3aed;border-radius:32px;padding:0;overflow:hidden;box-shadow:0 0 80px rgba(124,58,237,0.3);max-width:700px;margin:0 auto 60px;position:relative;}
+.monster-card::before{content:'';position:absolute;inset:0;background:radial-gradient(ellipse at 50% 20%,rgba(124,58,237,0.15),transparent 70%);pointer-events:none;}
+.monster-top{padding:60px 40px 40px;position:relative;}
+.monster-emoji-wrap{position:relative;display:inline-block;margin-bottom:24px;}
+.monster-emoji{font-size:140px;display:block;filter:drop-shadow(0 0 40px rgba(124,58,237,0.8));animation:monster-float 4s ease-in-out infinite;}
+@keyframes monster-float{0%,100%{transform:translateY(0) scale(1);}50%{transform:translateY(-20px) scale(1.05);}}
+.energy-ring{position:absolute;inset:-20px;border-radius:50%;border:3px solid rgba(168,85,247,0.3);animation:pulse-ring 2s ease-in-out infinite;}
+.energy-ring2{position:absolute;inset:-40px;border-radius:50%;border:2px solid rgba(168,85,247,0.15);animation:pulse-ring 2s ease-in-out infinite .5s;}
+@keyframes pulse-ring{0%,100%{transform:scale(1);opacity:1;}50%{transform:scale(1.1);opacity:0.5;}}
+.monster-num{font-size:12px;letter-spacing:4px;color:#666;font-weight:900;margin-bottom:8px;}
+.monster-name{font-family:'Fredoka One',cursive;font-size:clamp(48px,9vw,80px);letter-spacing:4px;background:linear-gradient(90deg,#a855f7,#ec4899);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;margin-bottom:8px;}
+.type-badge{display:inline-block;background:linear-gradient(135deg,#f97316,#dc2626);border-radius:50px;padding:6px 24px;font-family:'Fredoka One',cursive;font-size:18px;letter-spacing:2px;margin-bottom:0;}
+
+.monster-bottom{background:#070710;padding:36px 40px;}
+.monster-desc{font-size:17px;color:#aaa;line-height:1.9;margin-bottom:28px;font-style:italic;}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-bottom:28px;}
+.stat{background:#0f0f1a;border:2px solid #1a1a2e;border-radius:16px;padding:20px 10px;text-align:center;}
+.stat-val{font-family:'Fredoka One',cursive;font-size:36px;background:linear-gradient(135deg,#a855f7,#ec4899);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;}
+.stat-label{font-size:11px;color:#555;letter-spacing:2px;font-weight:900;margin-top:4px;}
+.attack-box{background:linear-gradient(135deg,#1a0a2e,#0f1428);border:2px solid #7c3aed;border-radius:20px;padding:24px 28px;display:flex;align-items:center;gap:20px;}
+.attack-icon{font-size:48px;flex-shrink:0;filter:drop-shadow(0 0 16px rgba(168,85,247,0.8));}
+.attack-name{font-family:'Fredoka One',cursive;font-size:26px;color:#c4b5fd;margin-bottom:6px;}
+.attack-desc{font-size:14px;color:#888;line-height:1.6;}
+
+/* HOW IT WORKS */
+.how{padding:100px 20px;max-width:1000px;margin:0 auto;text-align:center;}
+.how h2{font-family:'Fredoka One',cursive;font-size:clamp(32px,5vw,56px);margin-bottom:12px;}
+.how-sub{color:#666;font-size:18px;margin-bottom:60px;}
+.steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:24px;}
+.step{background:#0f0f1a;border:2px solid #1a1a2e;border-radius:24px;padding:36px 24px;transition:border-color .3s,transform .3s;}
+.step:hover{border-color:#7c3aed;transform:translateY(-6px);}
+.step-num{font-family:'Fredoka One',cursive;font-size:56px;background:linear-gradient(135deg,#7c3aed,#ec4899);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;margin-bottom:12px;}
+.step h3{font-family:'Fredoka One',cursive;font-size:22px;margin-bottom:10px;color:#c4b5fd;}
+.step p{font-size:14px;color:#666;line-height:1.7;}
+
+/* TYPES */
+.types-section{background:#070710;border-top:3px solid #111;border-bottom:3px solid #111;padding:100px 20px;}
+.types-inner{max-width:1000px;margin:0 auto;text-align:center;}
+.types-inner h2{font-family:'Fredoka One',cursive;font-size:clamp(32px,5vw,56px);margin-bottom:12px;}
+.types-sub{color:#666;font-size:18px;margin-bottom:50px;}
+.types-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:16px;}
+.type-card{border-radius:20px;padding:28px 16px;text-align:center;border:2px solid #1a1a2e;transition:transform .3s;}
+.type-card:hover{transform:scale(1.05);}
+.type-emoji{font-size:44px;margin-bottom:10px;}
+.type-name{font-family:'Fredoka One',cursive;font-size:19px;}
+.tp{background:linear-gradient(160deg,#1a0832,#2d0f55);}.tp .type-name{color:#a855f7;}
+.tf{background:linear-gradient(160deg,#2d0a00,#5c1a00);}.tf .type-name{color:#f97316;}
+.ti{background:linear-gradient(160deg,#001a2e,#003a5c);}.ti .type-name{color:#38bdf8;}
+.td{background:linear-gradient(160deg,#1a1a00,#3a3a00);}.td .type-name{color:#facc15;}
+.ts{background:linear-gradient(160deg,#001a10,#003a22);}.ts .type-name{color:#4ade80;}
+.tw{background:linear-gradient(160deg,#001828,#002e48);}.tw .type-name{color:#67e8f9;}
+.tg{background:linear-gradient(160deg,#1a0a00,#382000);}.tg .type-name{color:#d97706;}
+.tz{background:linear-gradient(160deg,#0a001a,#1a0035);}.tz .type-name{color:#e879f9;}
+
+/* COMING SOON */
+.coming{padding:100px 20px;text-align:center;}
+.coming h2{font-family:'Fredoka One',cursive;font-size:clamp(32px,5vw,56px);margin-bottom:16px;}
+.coming p{color:#666;font-size:18px;max-width:500px;margin:0 auto 50px;}
+.coming-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:20px;max-width:900px;margin:0 auto;}
+.coming-card{background:#0f0f1a;border:2px dashed #1a1a2e;border-radius:24px;padding:40px 20px;text-align:center;opacity:0.5;}
+.coming-card .c-icon{font-size:52px;margin-bottom:12px;filter:grayscale(1);}
+.coming-card h3{font-family:'Fredoka One',cursive;font-size:20px;color:#444;}
+.coming-card p{font-size:13px;color:#333;margin-top:6px;}
+
+/* FOUNDER */
+.founder{background:linear-gradient(160deg,#0f0a1e,#0b0c10);border-top:3px solid #111;padding:100px 20px;text-align:center;}
+.founder-inner{max-width:640px;margin:0 auto;}
+.founder-emoji{font-size:80px;margin-bottom:20px;display:block;}
+.founder h2{font-family:'Fredoka One',cursive;font-size:40px;color:#a855f7;margin-bottom:16px;}
+.founder p{font-size:17px;color:#888;line-height:1.9;margin-bottom:16px;}
+.founder-tag{display:inline-block;background:#1a0a2e;border:2px solid #7c3aed;border-radius:50px;padding:6px 18px;font-size:12px;font-weight:900;letter-spacing:2px;color:#a855f7;margin:4px;}
+
+/* FINAL */
+.final{text-align:center;padding:120px 20px;background:radial-gradient(ellipse at center,#1e0a3c,#0b0c10);}
+.final h2{font-family:'Fredoka One',cursive;font-size:clamp(40px,9vw,100px);margin-bottom:20px;background:linear-gradient(90deg,#a855f7,#ec4899,#f97316);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;}
+.final p{color:#666;font-size:20px;margin-bottom:44px;}
+
+footer{background:#000;border-top:3px solid #111;padding:28px;text-align:center;}
+footer p{color:#333;font-size:13px;}
+footer span{color:#a855f7;}
+</style>
+</head>
+<body>
+
+<!-- STARS -->
+<div class="stars" id="stars"></div>
+
+<nav>
+  <div class="logo">AMIDON</div>
+  <div class="nav-links">
+    <a href="#monsters">Monsters</a>
+    <a href="#how">How to Play</a>
+    <a href="#types">Types</a>
+    <a href="#founder">Creator</a>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-tag">⚡ THE FRANCHISE BEGINS</div>
+  <h1>AMIDON</h1>
+  <div class="hero-sub">Collect. Battle. Evolve. Eat.</div>
+  <p>In the world of AMIDON, monsters grow stronger by training hard and eating the ones they defeat. Only the strongest survive. Only the bravest win.</p>
+  <div>
+    <a href="#monsters" class="btn-purple">Meet the Monsters 👾</a>
+    <a href="#how" class="btn-dark">How to Play 🃏</a>
+  </div>
+</section>
+
+<!-- RIDGEGAL SPOTLIGHT -->
+<div class="spotlight" id="monsters">
+  <div class="spotlight-inner">
+    <h2>FIRST MONSTER REVEALED</h2>
+    <div class="spotlight-label">AMIDON #001</div>
+
+    <div class="monster-card">
+      <div class="monster-top">
+        <div class="monster-emoji-wrap">
+          <div class="energy-ring"></div>
+          <div class="energy-ring2"></div>
+          <span class="monster-emoji">🪨</span>
+        </div>
+        <div class="monster-num">AMIDON #001</div>
+        <div class="monster-name">RIDGEGAL</div>
+        <div class="type-badge">💥 FOCUS TYPE</div>
+      </div>
+      <div class="monster-bottom">
+        <div class="monster-desc">"It looks terrifying. It IS terrifying. But if you earn Ridgegal's trust, it will protect you with everything it has — and everything is a LOT."</div>
+        <div class="stats">
+          <div class="stat"><div class="stat-val">97</div><div class="stat-label">POWER</div></div>
+          <div class="stat"><div class="stat-val">44</div><div class="stat-label">SPEED</div></div>
+          <div class="stat"><div class="stat-val">100</div><div class="stat-label">DEFENSE</div></div>
+        </div>
+        <div class="attack-box">
+          <div class="attack-icon">💥</div>
+          <div>
+            <div class="attack-name">ACTUAL FOCUS</div>
+            <div class="attack-desc">Ridgegal goes completely still. Everything around it quiets. Then — a burst of pure energy that shakes the ground for miles. Nothing can block it.</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <p style="color:#555;font-size:14px;letter-spacing:2px;font-weight:900;">MORE AMIDON COMING SOON...</p>
+  </div>
+</div>
+
+<!-- HOW IT WORKS -->
+<div class="how" id="how">
+  <h2>How AMIDON Works</h2>
+  <div class="how-sub">Train hard. Eat big. Get stronger.</div>
+  <div class="steps">
+    <div class="step">
+      <div class="step-num">01</div>
+      <h3>Collect</h3>
+      <p>Every AMIDON card has a monster with its own type, stats, and attack. Start your collection and build your team.</p>
+    </div>
+    <div class="step">
+      <div class="step-num">02</div>
+      <h3>Battle</h3>
+      <p>Challenge other AMIDON trainers. Use your monster's type and attacks to win. Strategy beats power every time.</p>
+    </div>
+    <div class="step">
+      <div class="step-num">03</div>
+      <h3>Train</h3>
+      <p>Win battles to level up your AMIDON. The more you train, the stronger your monster gets — and the more it can handle.</p>
+    </div>
+    <div class="step">
+      <div class="step-num">04</div>
+      <h3>Evolve</h3>
+      <p>At max level, AMIDON eat the monsters they defeat and EVOLVE into something bigger, scarier, and more powerful than before.</p>
+    </div>
+  </div>
+</div>
+
+<!-- TYPES -->
+<div class="types-section" id="types">
+  <div class="types-inner">
+    <h2>Monster Types</h2>
+    <div class="types-sub">Every AMIDON has a type. Types have strengths and weaknesses.</div>
+    <div class="types-grid">
+      <div class="type-card tp"><div class="type-emoji">💥</div><div class="type-name">ACTUAL FOCUS</div></div>
+      <div class="type-card tf"><div class="type-emoji">🔥</div><div class="type-name">FIRE</div></div>
+      <div class="type-card ti"><div class="type-emoji">❄️</div><div class="type-name">ICE</div></div>
+      <div class="type-card td"><div class="type-emoji">⚡</div><div class="type-name">DARK</div></div>
+      <div class="type-card ts"><div class="type-emoji">🌿</div><div class="type-name">NATURE</div></div>
+      <div class="type-card tw"><div class="type-emoji">🌊</div><div class="type-name">WATER</div></div>
+      <div class="type-card tg"><div class="type-emoji">🪨</div><div class="type-name">GROUND</div></div>
+      <div class="type-card tz"><div class="type-emoji">👻</div><div class="type-name">GHOST</div></div>
+    </div>
+  </div>
+</div>
+
+<!-- COMING SOON -->
+<div class="coming">
+  <h2>Coming to AMIDON 👾</h2>
+  <p>This is just the beginning. Way more is coming.</p>
+  <div class="coming-grid">
+    <div class="coming-card"><div class="c-icon">🃏</div><h3>Trading Cards</h3><p>Collect, trade, and battle with real cards</p></div>
+    <div class="coming-card"><div class="c-icon">🎮</div><h3>The Game</h3><p>Battle your AMIDON in a real video game</p></div>
+    <div class="coming-card"><div class="c-icon">📖</div><h3>The Story</h3><p>Where did AMIDON come from? Find out.</p></div>
+    <div class="coming-card"><div class="c-icon">🧸</div><h3>Plushies</h3><p>Real Ridgegal plushies you can hold</p></div>
+    <div class="coming-card"><div class="c-icon">📺</div><h3>The Show</h3><p>Animated series in development</p></div>
+  </div>
+</div>
+
+<!-- FOUNDER -->
+<div class="founder" id="founder">
+  <div class="founder-inner">
+    <span class="founder-emoji">🚲</span>
+    <h2>Created by Oliver Vo</h2>
+    <p>AMIDON is an original franchise created by Oliver Vo, age 10, from Ladera Ranch, California. Oliver is the founder of BrightWing, B.O.L.D, and 11 other companies.</p>
+    <p>Oliver invented every monster, every type, every rule. This world is HIS.</p>
+    <div>
+      <span class="founder-tag">AGE 10</span>
+      <span class="founder-tag">LADERA RANCH, CA</span>
+      <span class="founder-tag">ORIGINAL FRANCHISE</span>
+      <span class="founder-tag">100% HIS IDEA</span>
+    </div>
+  </div>
+</div>
+
+<!-- FINAL CTA -->
+<div class="final">
+  <h2>ARE YOU READY?</h2>
+  <p>The world of AMIDON is just getting started.</p>
+  <a href="#monsters" class="btn-purple">See Ridgegal 🪨</a>
+</div>
+
+<footer>
+  <p>© 2026 <span>AMIDON</span> — An original franchise by Oliver Vo · Age 10 · Ladera Ranch, CA</p>
+</footer>
+
+<script>
+// Generate stars
+const starsEl = document.getElementById('stars');
+for(let i = 0; i < 80; i++){
+  const s = document.createElement('div');
+  s.className = 'star';
+  const size = Math.random() * 3 + 1;
+  s.style.cssText = `width:${size}px;height:${size}px;top:${Math.random()*100}%;left:${Math.random()*100}%;animation-delay:${Math.random()*3}s;animation-duration:${2+Math.random()*3}s;`;
+  starsEl.appendChild(s);
+}
+</script>
+</body>
+</html>
